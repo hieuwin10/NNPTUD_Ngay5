@@ -24,6 +24,11 @@ router.post('/register', RegisterValidator, validatedResult, async function (req
 router.get('/me',CheckLogin,function(req,res,next){
     res.send(req.user)
 })
+router.post('/changepassword', CheckLogin, require('../utils/validator').ChangePasswordValidator, require('../utils/validator').validatedResult, async function (req, res, next) {
+    let { oldPassword, newPassword } = req.body;
+    let result = await userController.ChangePassword(req.user._id, oldPassword, newPassword);
+    res.status(result.status).send(result.message);
+})
 
 //register
 //changepassword
